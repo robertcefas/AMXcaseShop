@@ -43,6 +43,10 @@ AMXcaseShop/
 - `feat/<nome>`: branches de funcionalidade criadas a partir da `develop` (ex.: `feat/estoque`, `feat/catalogo`, `feat/checkout`).
 - `fix/<nome>`: branches de correção.
 
+## Contatos Dinâmicos da Loja
+
+O número de WhatsApp e o link do Instagram ficam armazenados na tabela `configuracao_loja` (migration `V4__configuracao_loja.sql`) e expostos via `GET /api/configuracoes/contato` e `PUT /api/admin/configuracoes/contato`, permitindo alteração sem precisar recompilar o frontend (com fallback em `frontend/src/environments/environment.ts`).
+
 ## Como Executar (após implementação dos módulos)
 
 ### Com Docker Compose

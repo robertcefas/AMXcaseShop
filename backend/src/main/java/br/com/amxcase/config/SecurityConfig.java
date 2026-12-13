@@ -33,9 +33,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/categorias/**", "/api/produtos/**", "/api/servicos/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/categorias/**", "/api/produtos/**", "/api/servicos/**", "/api/configuracoes/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/assistencia/solicitacoes", "/api/frete/calcular").permitAll()
-                        .requestMatchers("/api/estoque/**").hasRole("ADMIN")
+                        .requestMatchers("/api/estoque/**", "/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

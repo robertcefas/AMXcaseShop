@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { environment } from '../../../../environments/environment';
+import { Component, OnInit, inject } from '@angular/core';
+import { ConfigService } from '../../../core/services/config.service';
 
 @Component({
   selector: 'app-footer',
@@ -8,8 +8,8 @@ import { environment } from '../../../../environments/environment';
     <footer class="amx-footer">
       <span>AMX Case — Capas, Celulares e Assistência Técnica</span>
       <div>
-        <a [href]="instagramUrl" target="_blank" rel="noopener">Instagram</a>
-        <a [href]="whatsappUrl" target="_blank" rel="noopener">WhatsApp {{ whatsappDisplay }}</a>
+        <a [href]="config.instagramUrl()" target="_blank" rel="noopener">Instagram</a>
+        <a [href]="config.whatsappUrl()" target="_blank" rel="noopener">WhatsApp {{ config.whatsappDisplay() }}</a>
       </div>
     </footer>
   `,
@@ -19,8 +19,10 @@ import { environment } from '../../../../environments/environment';
     a { color: #078BFF; text-decoration: none; }
   `]
 })
-export class FooterComponent {
-  readonly instagramUrl = environment.instagramUrl;
-  readonly whatsappUrl = environment.whatsappUrl;
-  readonly whatsappDisplay = environment.whatsappDisplay;
+export class FooterComponent implements OnInit {
+  readonly config = inject(ConfigService);
+
+  ngOnInit(): void {
+    this.config.carregarContato();
+  }
 }
