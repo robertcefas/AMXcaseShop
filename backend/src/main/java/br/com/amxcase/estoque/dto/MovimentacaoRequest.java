@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 public record MovimentacaoRequest(
         @NotNull Long variacaoProdutoId,
         @NotNull TipoMovimentacao tipo,
-        @NotNull @Min(1) Integer quantidade,
+        @NotNull @Min(0) Integer quantidade,
         String motivo,
         Long referenciaPedidoId
 ) {

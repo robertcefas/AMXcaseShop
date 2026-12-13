@@ -8,10 +8,12 @@ public record ProdutoResponse(
         String slug,
         String marca,
         String categoria,
+        String categoriaSlug,
         BigDecimal preco,
         BigDecimal precoPromocional,
         boolean emPromocao,
         boolean destaque,
-        String imagemUrl
+        String imagemUrl,
+        int estoqueTotal
 ) {
 }
