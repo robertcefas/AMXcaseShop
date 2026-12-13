@@ -45,7 +45,15 @@ AMXcaseShop/
 
 ## Contatos Dinâmicos da Loja
 
-O número de WhatsApp e o link do Instagram ficam armazenados na tabela `configuracao_loja` (migration `V4__configuracao_loja.sql`) e expostos via `GET /api/configuracoes/contato` e `PUT /api/admin/configuracoes/contato`, permitindo alteração sem precisar recompilar o frontend (com fallback em `frontend/src/environments/environment.ts`).
+O número de WhatsApp e o link do Instagram ficam armazenados na tabela `configuracao_loja` (migration `V4__configuracao_loja.sql`) e expostos via `GET /api/configuracoes/contato` e `PUT /api/admin/configuracoes/contato`, permitindo alteração sem precisar recompilar o sistema (com fallback em `frontend/src/environments/environment.ts`).
+
+## Principais Endpoints do Backend (Swagger em `/swagger-ui.html`)
+
+- **Autenticação e Cliente:** `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/clientes/me`, `GET/POST/DELETE /api/clientes/me/enderecos`
+- **Catálogo:** `GET /api/categorias`, `GET /api/produtos` (`?categoria=&q=&ordem=`), `GET /api/produtos/promocoes`, `GET /api/produtos/{id}` (+ CRUD `/api/admin/categorias` e `/api/admin/produtos`)
+- **Estoque (`ADMIN`):** `GET /api/estoque`, `GET /api/estoque/alertas`, `GET /api/estoque/movimentacoes`, `POST/PUT /api/estoque/variacoes`, `POST /api/estoque/movimentacoes`
+- **Carrinho e Pedidos:** `GET /api/carrinho`, `GET/POST/PUT/DELETE /api/carrinho/itens`, `POST /api/carrinho/cupom`, `POST /api/frete/calcular`, `POST /api/pedidos` (baixa automática no estoque), `POST /api/pedidos/{id}/cancelar` (devolução ao estoque)
+- **Assistência Técnica:** `GET /api/servicos`, `POST /api/assistencia/solicitacoes` (+ gestão `/api/admin/servicos` e `/api/admin/assistencia/solicitacoes`)
 
 ## Como Executar (após implementação dos módulos)
 
