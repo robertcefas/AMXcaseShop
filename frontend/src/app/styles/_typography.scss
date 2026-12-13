@@ -1,0 +1,10 @@
+@use 'tokens' as *;
+
+h1, h2, h3, h4 {
+  font-family: $font-heading;
+  margin-top: 0;
+}
+
+p, span, a, input, button {
+  font-family: $font-body;
+}

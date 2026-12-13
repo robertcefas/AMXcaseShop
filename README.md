@@ -1,1 +1,56 @@
 # AMXcaseShop
+
+Sistema de e-commerce para venda de capas, películas, acessórios e celulares, integrado com **acompanhamento completo de estoque** (variações por modelo/cor, controle de SKU/IMEI, estoque mínimo, alertas e histórico de movimentações) e módulo de **assistência técnica**.
+
+## Stack Tecnológica
+
+- **Banco de Dados:** MySQL 8.0 + Flyway
+- **Backend:** Java 17 + Spring Boot 3 (Web, Data JPA, Security + JWT, Validation, OpenAPI/Swagger)
+- **Frontend:** Angular 18+ (Standalone Components, SCSS)
+- **Infraestrutura:** Docker e Docker Compose
+
+## Estrutura do Projeto
+
+```text
+AMXcaseShop/
+├── docker-compose.yml
+├── database/
+│   ├── init/01-create-database.sql
+│   └── seed/produtos-ficticios.sql
+├── backend/                     # Spring Boot (Java 17, Maven)
+│   └── src/main/java/br/com/amxcase/
+│       ├── config/              # CORS, Security, OpenAPI
+│       ├── security/            # JWT Service & Filter
+│       ├── catalogo/            # Categorias e Produtos
+│       ├── estoque/             # Variações, Movimentações e Alertas
+│       ├── carrinho/            # Carrinho de Compras
+│       ├── pedido/              # Pedidos, Frete, Pagamento e Cupom
+│       ├── assistencia/         # Serviços e Solicitações Técnicas
+│       ├── cliente/             # Clientes, Endereços e Auth
+│       └── shared/              # Exceções e Utilitários
+└── frontend/                    # Angular 18+ (Standalone Components)
+    └── src/app/
+        ├── core/                # Services, Interceptors, Guards, Models
+        ├── shared/              # Header, Footer, Cards, Pipes
+        ├── styles/              # Tokens, Tipografia, Botões
+        └── pages/               # Home, Categorias, Promoções, Estoque Admin, etc.
+```
+
+## Fluxo Git (GitFlow Simplificado)
+
+- `main`: código estável e pronto para produção.
+- `develop`: branch principal de integração do desenvolvimento.
+- `feat/<nome>`: branches de funcionalidade criadas a partir da `develop` (ex.: `feat/estoque`, `feat/catalogo`, `feat/checkout`).
+- `fix/<nome>`: branches de correção.
+
+## Como Executar (após implementação dos módulos)
+
+### Com Docker Compose
+```bash
+docker compose up --build
+```
+
+### Localmente (Desenvolvimento)
+1. Subir apenas o MySQL: `docker compose up -d mysql`
+2. Backend: `cd backend && mvn spring-boot:run`
+3. Frontend: `cd frontend && npm install && npm start`
