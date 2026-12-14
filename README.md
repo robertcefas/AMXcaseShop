@@ -127,6 +127,33 @@ O arquivo antigo `database/seed/produtos-ficticios.sql` **não precisa ser execu
 
 `docker compose up --build` sobe MySQL, backend e frontend. Porém o container do frontend (nginx) não encaminha `/api` para o backend. Por isso, para usar a loja, rode o frontend localmente com `npm start`, como no passo 3.
 
+## Deploy na Vercel
+
+A Vercel hospeda apenas o **frontend Angular** (site estático). O backend Spring Boot e o MySQL não rodam na Vercel e precisam de outro serviço (ex.: Render, Railway ou Fly.io, usando o `backend/Dockerfile`, e um MySQL gerenciado como Railway, Aiven ou TiDB Cloud).
+
+### 1. Backend (fora da Vercel)
+
+Variáveis de ambiente do backend:
+
+| Variável | Exemplo |
+|---|---|
+| `SPRING_PROFILES_ACTIVE` | `prod` |
+| `DB_URL` | `jdbc:mysql://HOST:3306/amxcase_db?useSSL=true&serverTimezone=America/Sao_Paulo` |
+| `DB_USERNAME` / `DB_PASSWORD` | credenciais do MySQL |
+| `JWT_SECRET` | texto aleatório com 32+ caracteres |
+| `CORS_ALLOWED_ORIGINS` | `https://seu-projeto.vercel.app,https://*.vercel.app` |
+| `PORT` | definido automaticamente pela maioria dos serviços (padrão `8080`) |
+
+O Flyway cria as tabelas e os dados de exemplo na primeira inicialização.
+
+### 2. Frontend (Vercel)
+
+1. Em vercel.com, **Add New › Project** e importe este repositório (deixe o *Root Directory* na raiz; o `vercel.json` já define instalação, build e pasta de saída).
+2. Em **Environment Variables**, crie `API_URL` com a URL pública da API, ex.: `https://amxcase-api.onrender.com/api`.
+3. Clique em **Deploy**. As rotas do Angular (`/categorias`, `/admin/estoque`, ...) já são redirecionadas para o `index.html`.
+
+Ao mudar `API_URL`, faça um novo deploy (o valor é gravado no build).
+
 ## Telas do Frontend
 
 | Rota | Tela | Dados (API) |
