@@ -1,0 +1,14 @@
+@use 'app/styles/tokens' as *;
+@use 'app/styles/typography';
+@use 'app/styles/buttons';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: $color-bg-primary;
+  color: $color-text-light;
+  font-family: $font-body;
+}
