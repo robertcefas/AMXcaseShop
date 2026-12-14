@@ -1,0 +1,102 @@
+<section class="page">
+  <div class="wrap">
+    @if (pedido(); as p) {
+      <!-- Sucesso -->
+      <div class="success">
+        <div class="ok"><app-icon name="check" [size]="42" /></div>
+        <h1>Pedido #{{ p.id }} realizado!</h1>
+        <p>
+          Obrigado pela compra na AMX Case. Total de <b>{{ p.valorTotal | moeda }}</b>
+          via {{ p.formaPagamento === 'CARTAO' ? 'cartão' : 'Pix' }} — status: aguardando pagamento.
+        </p>
+        @if (p.formaPagamento === 'PIX') {
+          <div class="pix-ok">
+            <img src="assets/pagamento/pix-qrcode-teste.png" alt="QR Code Pix (teste)" width="200" height="200">
+            <small>Escaneie o QR Code no app do seu banco · <b>QR Code de teste</b></small>
+          </div>
+        }
+        <a class="btn" routerLink="/home">Voltar ao início</a>
+      </div>
+    } @else if (!cart.itens().length) {
+      <div class="page-head"><h1>Finalizar Compra</h1></div>
+      <div class="empty-cart panel">
+        <app-icon name="bag" [size]="70" />
+        <h3>Nada para finalizar</h3>
+        <p>Adicione produtos ao carrinho primeiro.</p>
+        <a class="btn" routerLink="/categorias">Ver produtos <app-icon name="arrow" [size]="18" /></a>
+      </div>
+    } @else {
+      <div class="page-head" style="padding-bottom:8px">
+        <div class="crumbs"><a routerLink="/home">Início</a> › Finalizar Compra</div>
+        <h1 class="title"><app-icon name="lock" [size]="26" />Finalizar Compra</h1>
+      </div>
+
+      <app-stepper [etapas]="['Dados', 'Entrega', 'Pagamento']" [atual]="etapa()" />
+
+      <div class="cart-layout">
+        <div class="panel">
+          @if (erro()) { <div class="alert">{{ erro() }}</div> }
+
+          @switch (etapa()) {
+            @case (1) {
+              <app-dados-pessoais
+                [form]="dados" [modoLogin]="modoLogin()" [cliente]="auth.isAuthenticated() ? checkout.cliente() : null"
+                (alternarModo)="alternarModo()" (sair)="sairDaConta()" />
+              <div class="co-actions">
+                <button class="btn" type="button" [disabled]="processando()" (click)="continuarParaEntrega()">
+                  {{ processando() ? 'Aguarde...' : 'Continuar para Entrega' }} <app-icon name="arrow" [size]="18" />
+                </button>
+              </div>
+            }
+            @case (2) {
+              <app-entrega
+                [form]="entrega" [opcoes]="opcoesFrete()" [selecionado]="cart.frete()?.opcao?.tipo ?? null" [retirada]="retirada()"
+                [foraDaArea]="foraDaArea()" (cepInformado)="buscarFrete($event)" (escolher)="escolherFrete($event)" />
+              <div class="co-actions">
+                <button class="btn ghost" type="button" (click)="irPara(1)">Voltar</button>
+                <button class="btn" type="button" (click)="continuarParaPagamento()">Continuar para Pagamento <app-icon name="arrow" [size]="18" /></button>
+              </div>
+            }
+            @case (3) {
+              <app-pagamento [(forma)]="formaPagamento" [total]="total()" />
+              <div class="co-actions">
+                <button class="btn ghost" type="button" (click)="irPara(2)">Voltar</button>
+                <button class="btn" type="button" [disabled]="processando()" (click)="confirmarPedido()">
+                  {{ processando() ? 'Enviando...' : 'Confirmar pedido • ' + (total() | moeda) }}
+                </button>
+              </div>
+            }
+          }
+        </div>
+
+        <!-- Resumo -->
+        <aside class="panel sum">
+          <h3>Resumo do pedido</h3>
+          @for (i of cart.itens(); track i.variacaoId) {
+            <div class="mini-item">
+              <div class="th">
+                <app-product-art class="art" [imagemUrl]="i.imagemUrl" [categoria]="i.categoriaSlug" [nome]="i.nome" />
+                <span class="q">{{ i.quantidade }}</span>
+              </div>
+              <span>{{ i.nome }}</span>
+              <b>{{ i.precoUnitario * i.quantidade | moeda }}</b>
+            </div>
+          }
+          <div style="margin-top:12px">
+            <div class="ln"><span>Subtotal</span><span>{{ subtotal() | moeda }}</span></div>
+            @if (desconto() > 0) {
+              <div class="ln disc"><span>Cupom {{ cart.cupom()?.codigo }}</span><span>−{{ desconto() | moeda }}</span></div>
+            } @else if (cart.cupom()) {
+              <div class="ln pend"><span>Cupom {{ cart.cupom()?.codigo }}</span><span>validado ao continuar</span></div>
+            }
+            <div class="ln">
+              <span>Entrega</span>
+              <span>{{ cart.frete() ? (valorFrete() ? (valorFrete() | moeda) : 'Grátis') : 'A calcular' }}</span>
+            </div>
+            <div class="ln total"><span>Total</span><b>{{ total() | moeda }}</b></div>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

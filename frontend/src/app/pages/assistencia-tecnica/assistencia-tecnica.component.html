@@ -1,0 +1,88 @@
+<section class="page">
+  <div class="wrap" style="padding-top:34px">
+    <div class="assist">
+      <div>
+        <h1><app-icon name="wrench" [size]="44" />Assistência Técnica</h1>
+        <p class="lead">Seu aparelho sempre funcionando!</p>
+
+        <div class="services">
+          @if (carregando()) {
+            @for (i of [1, 2, 3, 4, 5]; track i) { <div class="svc sk"></div> }
+          } @else if (erroServicos()) {
+            <div class="alert">{{ erroServicos() }}</div>
+          } @else {
+            @for (s of servicos(); track s.id) {
+              <button type="button" class="svc" (click)="escolher(s)">
+                <span class="ic"><app-icon [name]="icone(s)" [size]="24" /></span>
+                <span><b>{{ s.nome }}</b><small>{{ s.descricao || '&nbsp;' }}</small></span>
+                <span class="pr">{{ preco(s) }}</span>
+              </button>
+            }
+          }
+        </div>
+        <button type="button" class="btn" (click)="escolher()">Solicitar Atendimento <app-icon name="arrow" [size]="18" /></button>
+      </div>
+
+      <div class="assist-art">
+        <img class="assist-img" src="assets/banners/assistencia.webp" alt="Técnico consertando um celular" width="520" height="520">
+      </div>
+    </div>
+
+    <div class="guarantee"><app-icon name="shield" [size]="26" />Serviço rápido, com qualidade e garantia!</div>
+
+    <div class="sec-head"><h2>Como funciona</h2></div>
+    <div class="steps4">
+      <div><span class="n">1</span><b>Solicite</b><p>Preencha o formulário com o defeito do aparelho.</p></div>
+      <div><span class="n">2</span><b>Orçamento</b><p>Retornamos pelo WhatsApp com valor e prazo.</p></div>
+      <div><span class="n">3</span><b>Conserto</b><p>Reparo feito por técnicos especializados.</p></div>
+      <div><span class="n">4</span><b>Retire</b><p>Avisamos quando estiver pronto. Garantia de 90 dias.</p></div>
+    </div>
+
+    <div class="panel orc" #orc>
+      <h3>Solicitar orçamento</h3>
+      @if (protocolo(); as p) {
+        <div class="sent">
+          <app-icon name="check" [size]="18" />
+          <span>Solicitação nº {{ p }} registrada. Abrimos o WhatsApp da loja com o orçamento pronto — é só tocar em enviar.
+            @if (linkWhatsApp()) { <a [href]="linkWhatsApp()" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a> }</span>
+        </div>
+      }
+      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <div class="row2">
+          <div class="field">
+            <label for="as-nome">Nome <i>*</i></label>
+            <input id="as-nome" class="input" appMascara="nome" maxlength="100" formControlName="nome" placeholder="Seu nome" autocomplete="name">
+            @if (erro('nome'); as e) { <small class="err">{{ e }}</small> }
+          </div>
+          <div class="field">
+            <label for="as-tel">WhatsApp <i>*</i></label>
+            <input id="as-tel" class="input" appMascara="telefone" formControlName="telefone" placeholder="(71) 98765-4321" inputmode="tel" autocomplete="tel">
+            @if (erro('telefone'); as e) { <small class="err">{{ e }}</small> }
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="as-mod">Aparelho <i>*</i></label>
+            <input id="as-mod" class="input" maxlength="60" formControlName="modelo" placeholder="Ex.: iPhone 13">
+            @if (erro('modelo'); as e) { <small class="err">{{ e }}</small> }
+          </div>
+          <div class="field">
+            <label for="as-srv">Serviço</label>
+            <select id="as-srv" class="input" formControlName="servicoId">
+              @for (s of servicos(); track s.id) { <option [ngValue]="s.id">{{ s.nome }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="as-obs">Descreva o problema <i>*</i></label>
+          <textarea id="as-obs" class="input" maxlength="500" formControlName="descricao" placeholder="Ex.: tela trincada após queda"></textarea>
+          <small class="cont">{{ form.controls.descricao.value.length }}/500</small>
+          @if (erro('descricao'); as e) { <small class="err">{{ e }}</small> }
+        </div>
+        <button class="btn block" type="submit" [disabled]="enviando()">
+          <app-icon name="whatsapp" [size]="18" /> {{ enviando() ? 'Enviando...' : 'Enviar orçamento pelo WhatsApp' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

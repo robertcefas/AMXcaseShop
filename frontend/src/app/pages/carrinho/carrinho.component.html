@@ -1,0 +1,90 @@
+<section class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumbs"><a routerLink="/home">Início</a> › Meu Carrinho</div>
+      <h1>Meu Carrinho</h1>
+    </div>
+
+    @if (!cart.itens().length) {
+      <div class="empty-cart panel">
+        <app-icon name="bag" [size]="70" />
+        <h3>Seu carrinho está vazio</h3>
+        <p>Que tal dar uma olhada nas nossas ofertas?</p>
+        <a class="btn" routerLink="/promocoes">Ver ofertas <app-icon name="arrow" [size]="18" /></a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+        <div>
+          @for (item of cart.itens(); track item.variacaoId) {
+            <div class="citem">
+              <div class="th">
+                <app-product-art class="art" [imagemUrl]="item.imagemUrl" [categoria]="item.categoriaSlug" [nome]="item.nome" />
+              </div>
+              <div class="info">
+                <h4>{{ item.nome }}</h4>
+                @if (item.modeloCelular || item.cor) {
+                  <small>{{ item.modeloCelular }}{{ item.modeloCelular && item.cor ? ' · ' : '' }}{{ item.cor }}</small>
+                }
+                <div class="pr">{{ item.precoUnitario | moeda }}</div>
+              </div>
+              <app-quantity-selector class="qty"
+                [quantidade]="item.quantidade" [max]="item.estoqueDisponivel"
+                (quantidadeChange)="alterarQuantidade(item.variacaoId, $event)" />
+              <button class="trash" type="button" aria-label="Remover" (click)="remover(item.variacaoId)">
+                <app-icon name="trash" [size]="20" />
+              </button>
+            </div>
+          }
+          <div style="margin-top:20px"><a class="btn ghost" routerLink="/categorias">← Continuar Comprando</a></div>
+        </div>
+
+        <aside class="panel sum">
+          <h3>Resumo</h3>
+
+          <!-- Frete (valores do backend) -->
+          <form class="coupon" (ngSubmit)="calcularFrete()">
+            <input class="input" name="cep" appMascara="cep" [(ngModel)]="cep" placeholder="CEP para calcular o frete" inputmode="numeric">
+            <button class="btn sm ghost" type="submit" [disabled]="calculandoFrete()">{{ calculandoFrete() ? '...' : 'Calcular' }}</button>
+          </form>
+          @if (foraDaArea()) { <p class="area">{{ avisoArea }}</p> } @else { <p class="area info">Entregamos em Salvador e Região Metropolitana.</p> }
+          @if (opcoesFrete().length) {
+            <div class="stack fretes">
+              @for (o of opcoesFrete(); track o.tipo) {
+                <label class="opt">
+                  <input type="radio" name="frete" [checked]="cart.frete()?.opcao?.tipo === o.tipo" (change)="escolherFrete(o)">
+                  <span><b>{{ o.descricao }}</b><small>{{ o.prazoDias ? 'até ' + o.prazoDias + ' dias úteis' : 'Pronto em 2h' }}</small></span>
+                  <span class="pr">{{ o.valor ? (o.valor | moeda) : 'Grátis' }}</span>
+                </label>
+              }
+            </div>
+          }
+
+          <div class="ln"><span>Subtotal ({{ cart.itemCount() }} ite{{ cart.itemCount() > 1 ? 'ns' : 'm' }})</span><span>{{ cart.subtotal() | moeda }}</span></div>
+          @if (cart.cupom(); as c) {
+            @if (c.percentual) {
+              <div class="ln disc"><span>Cupom {{ c.codigo }} (−{{ c.percentual * 100 | number: '1.0-0' }}%)</span><span>−{{ cart.desconto() | moeda }}</span></div>
+            } @else {
+              <div class="ln pend"><span>Cupom {{ c.codigo }}</span><span>validado ao finalizar</span></div>
+            }
+          }
+          <div class="ln">
+            <span>Entrega{{ cart.frete() ? ' (' + cart.frete()!.opcao.descricao.replace('Entrega ', '') + ')' : '' }}</span>
+            <span>{{ cart.frete() ? (cart.frete()!.opcao.valor ? (cart.frete()!.opcao.valor | moeda) : 'Grátis') : 'Informe o CEP' }}</span>
+          </div>
+          <div class="ln total"><span>Total</span><b>{{ cart.total() | moeda }}</b></div>
+
+          <form class="coupon" (ngSubmit)="alternarCupom()">
+            <input class="input" name="cupom" appMascara="cupom" [(ngModel)]="codigoCupom" placeholder="Cupom de desconto" [disabled]="!!cart.cupom()">
+            <button class="btn sm ghost" type="submit" [disabled]="aplicandoCupom()">
+              {{ aplicandoCupom() ? '...' : cart.cupom() ? 'Remover' : 'Aplicar' }}
+            </button>
+          </form>
+
+          <div class="stack" style="margin-top:12px">
+            <a class="btn block" routerLink="/checkout">Finalizar Compra <app-icon name="arrow" [size]="18" /></a>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

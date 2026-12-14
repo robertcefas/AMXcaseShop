@@ -1,0 +1,153 @@
+<section class="page">
+  <div class="wrap">
+    <div class="page-head head">
+      <div>
+        <div class="crumbs"><a routerLink="/home">Início</a> › Área do lojista › Estoque</div>
+        <h1 class="title"><app-icon name="box" [size]="30" />Acompanhamento de Estoque</h1>
+        <p class="muted">Variações por SKU, alertas de estoque mínimo e movimentações em tempo real.</p>
+      </div>
+      <div class="who">
+        <span><app-icon name="user" [size]="16" />{{ usuario }}</span>
+        <button type="button" class="btn ghost sm" (click)="carregar()" [disabled]="carregando()">Atualizar</button>
+        <button type="button" class="btn ghost sm" (click)="sair()">Sair</button>
+      </div>
+    </div>
+
+    @if (erro()) { <div class="alert">{{ erro() }}</div> }
+
+    <div class="kpis">
+      <div class="kpi"><span class="ic"><app-icon name="grid" [size]="22" /></span><div><b>{{ itens().length }}</b><small>SKUs cadastrados</small></div></div>
+      <div class="kpi"><span class="ic"><app-icon name="box" [size]="22" /></span><div><b>{{ totalUnidades() }}</b><small>unidades em estoque</small></div></div>
+      <div class="kpi warn" [class.zero]="!alertas().length">
+        <span class="ic"><app-icon name="alert" [size]="22" /></span><div><b>{{ alertas().length }}</b><small>abaixo do mínimo</small></div>
+      </div>
+      <div class="kpi"><span class="ic"><app-icon name="bag" [size]="22" /></span><div><b>{{ vendidas() }}</b><small>unidades vendidas</small></div></div>
+    </div>
+
+    <div class="adm-layout">
+      <!-- Tabela de SKUs -->
+      <div class="panel">
+        <div class="tools">
+          <h3>Estoque por SKU</h3>
+          <input class="input" type="search" placeholder="Buscar SKU ou produto" maxlength="60" [ngModel]="busca()" (ngModelChange)="busca.set($event)" aria-label="Buscar no estoque">
+          <div class="chips">
+            <button type="button" class="chip" [class.on]="!somenteBaixo()" (click)="somenteBaixo.set(false)">Todos</button>
+            <button type="button" class="chip" [class.on]="somenteBaixo()" (click)="somenteBaixo.set(true)">Estoque baixo</button>
+          </div>
+        </div>
+
+        @if (carregando() && !itens().length) {
+          <p class="muted pad">Carregando estoque...</p>
+        } @else if (!filtrados().length) {
+          <p class="muted pad">Nenhum SKU encontrado.</p>
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>SKU</th><th>Produto</th><th>Nível</th><th class="num">Qtd.</th><th class="num">Mín.</th><th></th></tr>
+              </thead>
+              <tbody>
+                @for (i of filtrados(); track i.variacaoId) {
+                  <tr [class.low]="i.estoqueBaixo">
+                    <td><code>{{ i.sku }}</code></td>
+                    <td>
+                      <b>{{ i.nomeProduto }}</b>
+                      <small>{{ detalhe(i) }}</small>
+                    </td>
+                    <td><div class="bar"><i [style.width.%]="nivel(i)"></i></div></td>
+                    <td class="num"><b>{{ i.quantidadeEstoque }}</b></td>
+                    <td class="num">{{ i.estoqueMinimo }}</td>
+                    <td class="act"><div>
+                      @if (i.estoqueBaixo) { <span class="pill bad">Baixo</span> } @else { <span class="pill ok">OK</span> }
+                      <button type="button" class="icon-btn" (click)="movimentar(i.variacaoId)" [attr.aria-label]="'Movimentar ' + i.sku" title="Movimentar">
+                        <app-icon name="plus" [size]="16" />
+                      </button>
+                    </div></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+
+      <div class="side">
+        <!-- Alertas -->
+        <div class="panel alerts">
+          <h3><app-icon name="alert" [size]="20" />Alertas de estoque mínimo</h3>
+          @for (a of alertas(); track a.variacaoId) {
+            <div class="al">
+              <div><b>{{ a.nomeProduto }}</b><small><code>{{ a.sku }}</code> · {{ a.quantidadeAtual }} de {{ a.estoqueMinimo }} mín.</small></div>
+              <button type="button" class="btn sm" (click)="repor(a)">Repor</button>
+            </div>
+          } @empty {
+            <p class="muted">Tudo certo: nenhum SKU abaixo do mínimo. ✓</p>
+          }
+        </div>
+
+        <!-- Nova movimentação -->
+        <div class="panel mov" #mov>
+          <h3>Registrar movimentação</h3>
+          <form [formGroup]="form" (ngSubmit)="registrar()" novalidate>
+            <div class="field">
+              <label for="mv-sku">SKU <i>*</i></label>
+              <select id="mv-sku" class="input" formControlName="variacaoId">
+                <option [ngValue]="null" disabled>Escolha um SKU</option>
+                @for (i of itens(); track i.variacaoId) {
+                  <option [ngValue]="i.variacaoId">{{ i.sku }} — {{ i.nomeProduto }}</option>
+                }
+              </select>
+            </div>
+            <div class="row2 keep">
+              <div class="field">
+                <label for="mv-tipo">Tipo <i>*</i></label>
+                <select id="mv-tipo" class="input" formControlName="tipo">
+                  @for (t of tipos; track t.valor) { <option [ngValue]="t.valor">{{ t.rotulo }}</option> }
+                </select>
+              </div>
+              <div class="field">
+                <label for="mv-qtd">Quantidade <i>*</i></label>
+                <input id="mv-qtd" class="input" type="number" min="0" max="99999" formControlName="quantidade">
+              </div>
+            </div>
+            <div class="field">
+              <label for="mv-motivo">Motivo</label>
+              <input id="mv-motivo" class="input" maxlength="255" formControlName="motivo" placeholder="Ex.: chegada de fornecedor">
+            </div>
+            @if (selecionado(); as s) {
+              <p class="prev">Saldo atual <b>{{ s.quantidadeEstoque }}</b> → após registrar <b [class.neg]="(previsto() ?? 0) < 0">{{ previsto() }}</b></p>
+            }
+            <button class="btn block" type="submit" [disabled]="salvando()">{{ salvando() ? 'Registrando...' : 'Registrar movimentação' }}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Histórico -->
+    <div class="panel hist">
+      <h3>Últimas movimentações</h3>
+      @if (!historico().length) {
+        <p class="muted">Nenhuma movimentação registrada ainda.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>SKU</th><th>Tipo</th><th class="num">Qtd.</th><th class="num">Saldo</th><th>Motivo</th><th>Responsável</th></tr></thead>
+            <tbody>
+              @for (m of historico().slice(0, 20); track m.id) {
+                <tr>
+                  <td class="nowrap">{{ m.criadoEm | date: 'dd/MM/yy HH:mm' }}</td>
+                  <td><code>{{ m.sku }}</code></td>
+                  <td>{{ rotuloTipo(m.tipo) }}</td>
+                  <td class="num"><b [class.pos]="m.saldoNovo > m.saldoAnterior" [class.neg]="m.saldoNovo < m.saldoAnterior">{{ sinal(m) }}</b></td>
+                  <td class="num nowrap">{{ m.saldoAnterior }} → {{ m.saldoNovo }}</td>
+                  <td>{{ m.motivo || '—' }}</td>
+                  <td class="muted">{{ m.responsavel || '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</section>

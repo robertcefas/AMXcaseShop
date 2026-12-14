@@ -1,0 +1,31 @@
+<section class="page">
+  <div class="wrap">
+    <div class="login panel">
+      <img class="logo" src="assets/logo/amx-case-logo.webp" alt="AMX Case" width="96" height="58">
+      <h1><app-icon name="lock" [size]="24" />{{ areaLojista ? 'Área do lojista' : 'Entrar' }}</h1>
+      <p class="muted">
+        {{ areaLojista ? 'Entre com a conta de administrador para acompanhar o estoque.' : 'Acesse sua conta para comprar mais rápido. Equipe da loja: use a conta de administrador.' }}
+      </p>
+
+      @if (erro()) { <div class="alert">{{ erro() }}</div> }
+
+      <form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+        <div class="field">
+          <label for="lg-email">E-mail <i>*</i></label>
+          <input id="lg-email" class="input" type="email" appMascara="email" maxlength="150" formControlName="email" placeholder="seu@email.com" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="lg-senha">Senha <i>*</i></label>
+          <input id="lg-senha" class="input" type="password" maxlength="60" formControlName="senha" placeholder="Sua senha" autocomplete="current-password">
+        </div>
+        <button class="btn block" type="submit" [disabled]="enviando()">
+          {{ enviando() ? 'Entrando...' : 'Entrar' }} <app-icon name="arrow" [size]="18" />
+        </button>
+      </form>
+      @if (!areaLojista) {
+        <p class="novo">Ainda não tem conta? Ela é criada na <a routerLink="/carrinho">finalização da compra</a>.</p>
+      }
+      <a class="back" routerLink="/home">← Voltar para a loja</a>
+    </div>
+  </div>
+</section>

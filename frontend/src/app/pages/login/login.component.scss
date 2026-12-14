@@ -1,0 +1,23 @@
+.login {
+  max-width: 420px;
+  margin: 56px auto;
+  text-align: center;
+
+  .logo { height: 58px; width: auto; margin: 0 auto 18px; display: block; }
+
+  h1 {
+    font-size: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+
+    app-icon { color: var(--amx-blue); }
+  }
+
+  .muted { margin: 8px 0 22px; font-size: 14px; }
+  form { text-align: left; }
+  .back { display: inline-block; margin-top: 18px; color: var(--amx-muted); font-size: 13.5px; }
+  .back:hover { color: var(--amx-blue); }
+}
+.login .novo { margin-top: 16px; font-size: 13.5px; color: var(--amx-muted); a { color: var(--amx-blue); } }

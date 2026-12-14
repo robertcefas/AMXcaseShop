@@ -1,0 +1,49 @@
+<section class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Categorias</h1>
+      <p>Encontre o que você precisa</p>
+    </div>
+
+    <!-- Busca (no mobile o campo do header fica oculto) -->
+    <form class="msearch" role="search" (ngSubmit)="buscar()">
+      <input type="search" name="q" maxlength="80" [(ngModel)]="termoBusca" placeholder="Pesquisar produtos..." aria-label="Pesquisar produtos">
+      <button type="submit" aria-label="Buscar"><app-icon name="search" [size]="16" /></button>
+    </form>
+
+    <!-- Filtros e ordenação -->
+    <div class="toolbar">
+      <div class="chips">
+        <button type="button" class="chip" [class.on]="!filtro().categoria" (click)="selecionarCategoria('')">Todas</button>
+        @for (c of categoriasVisiveis(); track c.id) {
+          <button type="button" class="chip" [class.on]="filtro().categoria === c.slug" (click)="selecionarCategoria(c.slug)">{{ c.nome }}</button>
+        }
+      </div>
+      <select class="sel" aria-label="Ordenar" [ngModel]="filtro().ordem" (ngModelChange)="alterarOrdem($event)">
+        <option value="rel">Mais relevantes</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+      </select>
+    </div>
+
+    @if (carregando()) {
+      <div class="empty">Carregando produtos...</div>
+    } @else if (erro()) {
+      <div class="empty">Não foi possível carregar os produtos agora. Verifique se a API está no ar.</div>
+    } @else {
+      <p class="count">
+        {{ produtos().length }} produto{{ produtos().length !== 1 ? 's' : '' }}
+        @if (filtro().q) { para “{{ filtro().q }}” }
+      </p>
+      @if (produtos().length) {
+        <div class="grid">
+          @for (p of produtos(); track p.id) {
+            <app-product-card [produto]="p" />
+          }
+        </div>
+      } @else {
+        <div class="empty">Nenhum produto encontrado. Tente outra busca.</div>
+      }
+    }
+  </div>
+</section>

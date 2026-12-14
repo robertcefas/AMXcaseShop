@@ -1,0 +1,57 @@
+<section class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Promoções</h1>
+      <p>Ofertas imperdíveis para você!</p>
+    </div>
+
+    @if (slide(); as s) {
+      <div class="promo-banner">
+        <div class="copy">
+          <div class="timer" aria-label="Tempo restante da oferta">
+            <span>{{ tempo().h }}<small>horas</small></span>
+            <span>{{ tempo().m }}<small>min</small></span>
+            <span>{{ tempo().s }}<small>seg</small></span>
+          </div>
+          <h2>{{ s.titulo }} <em>{{ s.destaque }}</em></h2>
+          <a class="btn sm" [routerLink]="['/categorias']" [queryParams]="{ categoria: s.categoria }">
+            {{ s.cta }} <app-icon name="arrow" [size]="18" />
+          </a>
+        </div>
+        <div class="art">
+          <div class="glow"></div>
+          @for (a of s.artes; track $index) {
+            <app-product-art class="art-item" [tipo]="a.tipo" [cor]="a.cor ?? 'preto'" [style]="a.estilo" />
+          }
+        </div>
+      </div>
+      <div class="dots">
+        @for (x of slides(); track $index) {
+          <button type="button" [class.on]="$index === slideAtual() % slides().length" (click)="irPara($index)"
+                  [attr.aria-label]="'Banner ' + ($index + 1)"></button>
+        }
+      </div>
+    }
+
+    <div class="sec-head">
+      <h2>Produtos em Promoção</h2>
+      @if (promocoes(); as lista) {
+        <span class="count">{{ lista.length }} ofertas</span>
+      }
+    </div>
+
+    @if (promocoes(); as lista) {
+      @if (lista.length) {
+        <div class="grid">
+          @for (p of lista; track p.id) {
+            <app-product-card [produto]="p" [mostrarPercentual]="true" />
+          }
+        </div>
+      } @else {
+        <div class="empty">Nenhuma promoção ativa no momento.</div>
+      }
+    } @else {
+      <div class="empty">Carregando ofertas...</div>
+    }
+  </div>
+</section>
