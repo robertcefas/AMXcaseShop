@@ -2,9 +2,46 @@
 
 h1, h2, h3, h4 {
   font-family: $font-heading;
-  margin-top: 0;
+  font-weight: 600;
+  line-height: 1.15;
 }
 
-p, span, a, input, button {
-  font-family: $font-body;
+// Cabeçalho padrão das páginas internas
+.page-head {
+  padding: 40px 0 22px;
+
+  h1 { font-size: clamp(28px, 4vw, 40px); }
+  p { color: var(--amx-muted); margin-top: 6px; }
 }
+
+// Breadcrumb
+.crumbs {
+  font-size: 13px;
+  color: var(--amx-muted);
+  margin-bottom: 14px;
+
+  a { color: var(--amx-blue); }
+}
+
+// Cabeçalho de seção (título + link "ver mais")
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 44px 0 18px;
+
+  h2 { font-size: clamp(20px, 2.4vw, 26px); }
+}
+
+.link-more {
+  color: var(--amx-blue);
+  font-weight: 500;
+  font-size: 14px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+
+  &:hover { text-decoration: underline; }
+}
+
+.muted { color: var(--amx-muted); }

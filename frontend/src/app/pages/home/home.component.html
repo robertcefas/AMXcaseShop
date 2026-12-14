@@ -1,0 +1,81 @@
+<section class="page">
+  <div class="wrap">
+    <!-- Hero -->
+    <div class="hero2">
+      <div class="h2-copy">
+        <span class="tag2"><app-icon name="spark" [size]="15" /> NOVIDADES AMX CASE</span>
+        <h1>Proteção e <em>estilo</em> em um só lugar.</h1>
+        <p>Capinhas, acessórios e tecnologia para cuidar do seu celular com a sua personalidade.</p>
+        <div class="h2-cta">
+          <a class="btn" routerLink="/categorias">Ver produtos <app-icon name="arrow" [size]="18" /></a>
+          <a class="btn ghost light" routerLink="/assistencia">Assistência técnica</a>
+        </div>
+        <div class="proof">
+          <span class="av"><i></i><i></i><i></i></span>
+          <div><b>+2.500 clientes</b><small>protegidos pela AMX</small></div>
+        </div>
+      </div>
+      <div class="h2-art">
+        <img src="assets/banners/hero-home.webp" alt="Capinhas, fones e carregador AMX Case">
+      </div>
+    </div>
+
+    <!-- Benefícios -->
+    <div class="benefits">
+      @for (b of beneficios; track b.titulo) {
+        <div class="bn">
+          <span class="ic"><app-icon [name]="b.icon" [size]="22" [stroke]="1.6" /></span>
+          <div><b>{{ b.titulo }}</b><small>{{ b.texto }}</small></div>
+        </div>
+      }
+    </div>
+
+    <!-- Atalhos de categorias -->
+    <div class="shortcuts">
+      @for (c of atalhos(); track c.id) {
+        <a [routerLink]="['/categorias']" [queryParams]="{ categoria: c.slug }">
+          <app-category-card [categoria]="c" variante="atalho" />
+        </a>
+      }
+    </div>
+
+    <!-- Destaques -->
+    <div class="sec-head">
+      <h2>Produtos em Destaque</h2>
+      <a class="link-more" routerLink="/categorias">Ver todos <app-icon name="arrow" [size]="18" /></a>
+    </div>
+    @if (carregando()) {
+      <div class="empty">Carregando produtos...</div>
+    } @else if (destaques().length) {
+      <div class="grid five">
+        @for (p of destaques(); track p.id) {
+          <app-product-card [produto]="p" />
+        }
+      </div>
+    } @else {
+      <div class="empty">Não foi possível carregar os produtos agora. Verifique se a API está no ar.</div>
+    }
+
+    <!-- Ofertas -->
+    <div class="sec-head">
+      <h2>Aproveite as ofertas</h2>
+      <a class="link-more" routerLink="/promocoes">Ver promoções <app-icon name="arrow" [size]="18" /></a>
+    </div>
+    <div class="mini-banners">
+      @if (maiorDescontoCapinhas() > 0) {
+        <a class="mini" [routerLink]="['/categorias']" [queryParams]="{ categoria: 'capinhas' }">
+          <span class="big">{{ maiorDescontoCapinhas() }}%</span>
+          <div><b>Capinhas</b><br><small>até {{ maiorDescontoCapinhas() }}% OFF em modelos selecionados</small></div>
+        </a>
+      }
+      <div class="mini">
+        <span class="big">3x</span>
+        <div><b>Sem juros</b><br><small>em todas as compras no cartão</small></div>
+      </div>
+      <div class="mini">
+        <span class="big">R$0</span>
+        <div><b>Retirada na loja</b><br><small>sem custo de frete</small></div>
+      </div>
+    </div>
+  </div>
+</section>

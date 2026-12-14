@@ -1,0 +1,73 @@
+.citem {
+  display: grid;
+  grid-template-columns: 92px 1fr auto auto;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+
+  .th {
+    width: 92px;
+    height: 92px;
+    border-radius: 14px;
+    background: radial-gradient(circle, rgba(7, 139, 255, .4), rgba(6, 43, 99, .2) 65%, #070b14);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+
+  .art { width: 84%; height: 84%; }
+
+  h4 { font-family: var(--amx-font-body); font-weight: 500; font-size: 15.5px; }
+  small { color: var(--amx-muted); font-size: 12.5px; }
+  .pr { font-weight: 600; margin-top: 6px; font-family: var(--amx-font-heading); }
+}
+
+.trash {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--amx-muted);
+  transition: .2s;
+
+  &:hover { color: var(--danger); background: rgba(255, 90, 106, .12); }
+}
+
+.coupon {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 8px;
+
+  .input { height: 42px; }
+}
+
+.fretes {
+  margin-bottom: 12px;
+
+  .opt { padding: 10px 12px; }
+  .opt b { font-size: 13.5px; }
+  .opt small { font-size: 12px; }
+}
+
+@media (max-width: 900px) {
+  .citem {
+    grid-template-columns: 76px 1fr auto;
+    gap: 12px;
+
+    .th { width: 76px; height: 76px; }
+    .info { grid-column: 2; grid-row: 1; }
+    .qty { grid-column: 2; grid-row: 2; justify-self: start; }
+    .trash { grid-column: 3; grid-row: 1; align-self: start; }
+  }
+}
+
+.area {
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin: -4px 0 12px;
+  color: #ffc94d;
+
+  &.info { color: var(--amx-muted); }
+}

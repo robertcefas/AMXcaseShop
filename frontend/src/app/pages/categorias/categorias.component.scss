@@ -1,0 +1,46 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 18px;
+}
+
+.count {
+  color: var(--amx-muted);
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+
+// Busca exclusiva do mobile
+.msearch {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: #0f1726;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: var(--amx-radius-button);
+  padding: 0 14px;
+  height: 44px;
+  margin: 0 0 18px;
+
+  input {
+    background: none;
+    border: 0;
+    outline: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+
+    &::placeholder { color: #7f8aa0; }
+  }
+
+  button { color: var(--amx-muted); display: grid; place-items: center; }
+}
+
+@media (max-width: 900px) {
+  .msearch { display: flex; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .chip { white-space: nowrap; }
+}

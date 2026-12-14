@@ -1,9 +1,60 @@
+// =========================================================
+// AMX Case — Design tokens (portados do protótipo visual)
+// =========================================================
+
+// Cores da marca
 $color-bg-primary: #050505;
 $color-accent-primary: #078BFF;
+$color-accent-hover: #2b9dff;
 $color-brand-navy: #062B63;
 $color-surface-card: #17243A;
 $color-text-muted: #AAB4C3;
 $color-text-light: #FFFFFF;
+$color-ok: #2ecc8f;
+$color-danger: #ff5a6a;
 
-$font-heading: 'Poppins', sans-serif;
-$font-body: 'Inter', sans-serif;
+// Superfícies auxiliares
+$color-surface-input: #0a1220;
+$color-surface-field: #0f1726;
+$color-surface-deep: #070b14;
+$color-line: rgba(7, 139, 255, .22);
+$gradient-card: linear-gradient(160deg, #0b1424 0%, #070b14 100%);
+
+// Tipografia
+$font-heading: 'Poppins', system-ui, sans-serif;
+$font-body: 'Inter', system-ui, sans-serif;
+
+// Raios e layout
+$radius-card: 16px;
+$radius-button: 999px;
+$content-max: 1200px;
+
+// Brilho azul (glow)
+$glow-sm: 0 0 18px rgba(7, 139, 255, .5);
+$glow-md: 0 0 22px rgba(7, 139, 255, .55);
+$glow-lg: 0 0 36px rgba(7, 139, 255, .55);
+
+// Breakpoints (mesmos do protótipo)
+$bp-desktop-sm: 1100px;
+$bp-tablet: 900px;
+$bp-mobile: 480px;
+
+// Expõe os tokens como CSS custom properties (usadas pelos componentes)
+@mixin css-vars {
+  --amx-bg: #{$color-bg-primary};
+  --amx-blue: #{$color-accent-primary};
+  --amx-blue-hover: #{$color-accent-hover};
+  --amx-blue-deep: #{$color-brand-navy};
+  --amx-white: #{$color-text-light};
+  --amx-surface: #{$color-surface-card};
+  --amx-muted: #{$color-text-muted};
+  --amx-font-heading: #{$font-heading};
+  --amx-font-body: #{$font-body};
+  --amx-radius-card: #{$radius-card};
+  --amx-radius-button: #{$radius-button};
+  --amx-content-max: #{$content-max};
+  --line: #{$color-line};
+  --card: #{$gradient-card};
+  --ok: #{$color-ok};
+  --danger: #{$color-danger};
+}

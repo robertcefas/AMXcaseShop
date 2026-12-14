@@ -1,11 +1,99 @@
 @use 'tokens' as *;
 
-.btn-primary {
-  background-color: $color-accent-primary;
-  color: $color-text-light;
-  border: none;
-  border-radius: 8px;
-  padding: 0.75rem 1.25rem;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: $radius-button;
+  background: $color-accent-primary;
+  color: #fff;
   font-weight: 600;
-  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+  box-shadow: 0 0 28px rgba(7, 139, 255, .35);
+  white-space: nowrap;
+
+  &:hover {
+    background: $color-accent-hover;
+    transform: translateY(-1px);
+    box-shadow: $glow-lg;
+  }
+
+  &.ghost {
+    background: transparent;
+    border: 1.5px solid $color-accent-primary;
+    box-shadow: none;
+
+    &:hover { background: rgba(7, 139, 255, .12); }
+
+    &.light {
+      border-color: rgba(120, 190, 255, .7);
+      color: #fff;
+      background: rgba(5, 5, 5, .5);
+    }
+  }
+
+  &.block { width: 100%; }
+
+  &.sm {
+    height: 38px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Ícone circular (header, lixeira etc.)
+.icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: .2s;
+  flex: none;
+
+  &:hover { background: rgba(7, 139, 255, .14); }
+}
+
+// Etiqueta azul
+.tag {
+  display: inline-block;
+  background: $color-accent-primary;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-family: $font-heading;
+}
+
+// Chips de filtro
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.chip {
+  padding: 8px 16px;
+  border-radius: $radius-button;
+  border: 1px solid rgba(255, 255, 255, .14);
+  font-size: 13.5px;
+  transition: .2s;
+  background: #0b1220;
+
+  &:hover { border-color: $color-accent-primary; }
+
+  &.on {
+    background: $color-accent-primary;
+    border-color: $color-accent-primary;
+    box-shadow: $glow-sm;
+  }
 }
